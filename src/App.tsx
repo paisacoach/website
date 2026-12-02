@@ -3,14 +3,10 @@ import { motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Bot, ChevronRight, CreditCard, Menu, ShieldCheck, Sparkles, Target, TrendingUp, Wallet, X } from 'lucide-react'
-import { APP_LAUNCH_STATUS, APP_STORE_URL, GOOGLE_PLAY_URL, navLinks } from './config/site'
-import paisaLogo from './assets/logo.png'
+import { APP_LAUNCH_STATUS, APP_STORE_URL, GOOGLE_PLAY_URL, legalLinks, navLinks, plans } from './config/site'
+import { Logo, SiteFooter } from './site/Shell'
 
 gsap.registerPlugin(ScrollTrigger)
-
-function Logo({ compact = false }: { compact?: boolean }) {
-  return <a className="brand" href="#home" aria-label="Paisa Coach home"><span className="brand-mark"><img src={paisaLogo} alt="" /></span>{!compact && <span className="brand-name">PAISA <b>COACH</b></span>}</a>
-}
 
 function StoreButton({ store, final = false }: { store: 'play' | 'app'; final?: boolean }) {
   const launched = APP_LAUNCH_STATUS === 'launched'
@@ -121,15 +117,24 @@ function App() {
       <div className="steps gsap-reveal">{[['01','Get Started','Create an account in the mobile application.'],['02','Understand Your Finances','Share your financial information through the onboarding experience, including voice-based input.'],['03','Move Forward','Use insights, planning tools, and AI guidance to improve financial habits.']].map(([num,title,text],index) => <article className="step" key={num}><div className="step-number">{num}<span /></div><h3>{title}</h3><p>{text}</p>{index < 2 && <div className="step-line" />}</article>)}</div>
     </section>
 
-    <section className="pricing-section section" id="pricing"><Reveal className="pricing-grid gsap-reveal"><div className="pricing-copy"><p className="eyebrow">PRICING</p><h2>Simple plans.<br /><em>Smarter habits.</em></h2></div><div className="pricing-card"><div className="pricing-status">COMING SOON</div><h3>Paisa Coach</h3><p>Subscription details will be announced with launch.</p><div className="price-placeholder"><span>—</span><small>/ month</small></div><div className="price-divider" /><ul><li><ShieldCheck size={16} /> Launch access information pending</li><li><ShieldCheck size={16} /> Premium details to be confirmed</li></ul><button type="button" className="button button-primary" disabled>Join at Launch <ArrowRight size={16} /></button></div></Reveal></section>
+    <section className="pricing-section section" id="pricing">
+      <Reveal className="section-heading centered gsap-reveal"><p className="eyebrow">PRICING</p><h2>Simple plans.<br /><em>Smarter habits.</em></h2><p className="pricing-sub">Start free. Upgrade only if you want the AI coach and deeper tools — cancel any time.</p></Reveal>
+      <div className="plan-grid gsap-reveal">{plans.map(plan => <article className={`plan-card ${plan.best ? 'plan-best' : ''}`} key={plan.id}>
+        {plan.best && <span className="plan-badge">BEST VALUE</span>}
+        <h3>{plan.name}</h3>
+        <div className="plan-price"><span>{plan.price === 0 ? '₹0' : `₹${plan.price}`}</span><small>{plan.note}</small></div>
+        <ul>{plan.features.map(f => <li key={f}><ShieldCheck size={15} /> {f}</li>)}</ul>
+      </article>)}</div>
+      <p className="plan-footnote">Paid plans renew every month until you cancel. Pay in the app with Google Play or UPI / card (Razorpay). See the <a href="/refund/">Refund &amp; Cancellation Policy</a>.</p>
+    </section>
 
     <section className="about-section section" id="about"><Reveal className="about-grid gsap-reveal"><div className="about-mark"><Logo compact /></div><div className="about-copy"><p className="eyebrow">ABOUT PAISA COACH</p><h2>Helping people build a healthier relationship <em>with money.</em></h2><p>We believe financial guidance should feel accessible, thoughtful, and human. Paisa Coach is being built to strengthen financial awareness, encourage discipline, and help people make more informed decisions—one habit at a time.</p></div></Reveal></section>
 
-    <section className="trust-section section" id="privacy"><Reveal className="trust-grid gsap-reveal"><div><p className="eyebrow">TRUST & PRIVACY</p><h2>Your financial information<br /><em>deserves care.</em></h2></div><div className="trust-card"><ShieldCheck size={28} /><h3>Responsibility comes first</h3><p>Privacy and responsible data handling are central to how Paisa Coach is being designed.</p><div className="policy-links"><a href="#privacy">Privacy Policy <ArrowRight size={14} /></a><a href="#terms">Terms and Conditions <ArrowRight size={14} /></a><a href="#deletion">Data Deletion <ArrowRight size={14} /></a><a href="#contact">Contact Support <ArrowRight size={14} /></a></div></div></Reveal></section>
+    <section className="trust-section section" id="privacy"><Reveal className="trust-grid gsap-reveal"><div><p className="eyebrow">TRUST & PRIVACY</p><h2>Your financial information<br /><em>deserves care.</em></h2></div><div className="trust-card"><ShieldCheck size={28} /><h3>Responsibility comes first</h3><p>Privacy and responsible data handling are central to how Paisa Coach is being designed.</p><div className="policy-links">{legalLinks.map(l => <a key={l.href} href={l.href}>{l.label} <ArrowRight size={14} /></a>)}</div></div></Reveal></section>
 
     <section className="download-section" id="download"><div className="download-orb" /><Reveal className="download-content gsap-reveal"><p className="eyebrow">THE APP IS COMING SOON</p><h2>Your financial future deserves<br /><em>a smarter beginning.</em></h2><p>Take the first step towards understanding your money better.</p><div className="store-row"><StoreButton store="play" final /><StoreButton store="app" final /></div></Reveal></section>
 
-    <footer className="footer" id="contact"><div className="footer-main"><div className="footer-brand"><Logo /><p>An AI-powered companion for a healthier relationship with money.</p></div><div className="footer-column"><strong>Explore</strong><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a><a href="#pricing">Pricing</a></div><div className="footer-column"><strong>Legal</strong><a href="#privacy">Privacy Policy</a><a href="#terms">Terms and Conditions</a><a href="#deletion">Data Deletion</a></div><div className="footer-column"><strong>Contact</strong><a href="mailto:hello@paisacoach.in">hello@paisacoach.in</a><a href="#download">Download App</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Paisa Coach. All rights reserved.</span><span>Made for your financial future</span></div></footer>
+    <SiteFooter />
   </main>
 }
 
